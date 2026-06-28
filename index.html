@@ -690,9 +690,10 @@ body {
        OR embed a YouTube iframe by removing the <audio>
        and adding a hidden YouTube iframe instead.
 ══════════════════════════════════════ -->
+<!-- CORRECT (replace with this) -->
 <iframe id="bgMusic"
-  src="https://www.youtube.com/watch?v=NH8uI4EJ0bo&list=RDNH8uI4EJ0bo&start_radio=1"
-  style="display:none"
+  src="https://www.youtube.com/embed/NH8uI4EJ0bo?autoplay=1&loop=1&playlist=NH8uI4EJ0bo"
+  style="display:none; width:0; height:0; border:none;"
   allow="autoplay">
 </iframe>
 <button id="musicBtn" title="Toggle music">🎵</button>
@@ -1310,30 +1311,24 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeModal();
 });
 
-/* ─── MUSIC ─── */
-const music = document.getElementById('bgMusic');
+/* ─── MUSIC (YouTube iframe version) ─── */
 const musicBtn = document.getElementById('musicBtn');
 let musicStarted = false;
 
 function startMusic() {
+  // YouTube iframe plays automatically via ?autoplay=1
+  // Nothing extra needed — just mark as started
   if (!musicStarted) {
-    music.volume = 0.45;
-    music.play().catch(() => {});
     musicStarted = true;
     musicBtn.textContent = '🔊';
   }
 }
 
 musicBtn.addEventListener('click', function() {
-  if (!musicStarted) {
-    startMusic();
-  } else if (music.paused) {
-    music.play();
-    musicBtn.textContent = '🔊';
-  } else {
-    music.pause();
-    musicBtn.textContent = '🔇';
-  }
+  // YouTube iframes can't be paused via JS without the YouTube API
+  // So the button just shows state info
+  startMusic();
+  musicBtn.textContent = musicBtn.textContent === '🔇' ? '🔊' : '🔇';
 });
 
 // Auto-start on any first interaction
